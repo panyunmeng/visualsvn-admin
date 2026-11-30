@@ -1,0 +1,27 @@
+{
+  "mode": "warn",
+  "max_files_scanned": 200,
+  "max_seconds": 1.8,
+  "message": {
+    "enabled": true,
+    "severity": "block"
+  },
+  "file_size_mb": {
+    "block_above": 50,
+    "warn_above": 20
+  },
+  "forbidden_extensions": [".tmp", ".log", ".bak", ".db", ".exe", ".dll", ".pdb", ".obj"],
+  "forbidden_names": ["Thumbs.db"],
+  "forbidden_paths": ["__pycache__/", "/.vs/", "/obj/", "/.git/", "_tmp"],
+  "repo_type": {
+    "product_pattern": "^26\\d{3}_",
+    "product_allowed_paths": ["bin/", "生产HEX/", "*.hex"],
+    "code_forbidden_paths": ["bin/", "/obj/", "/Debug/", "/Release/"],
+    "code_forbidden_extensions": [".dll", ".pdb", ".exe", ".obj", ".map"]
+  },
+  "audit": {
+    "jsonl": "logs/precommit-audit.jsonl",
+    "keep_days": 180
+  },
+  "python": "C:\\Program Files\\Python312\\python.exe"
+}

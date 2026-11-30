@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>vsadmin · 管理控制台</title>
+  <link rel="icon" type="image/png" href="/admin/static/favicon.png">
+  <link rel="stylesheet" href="/admin/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+  <!-- 内联 SVG 图标精灵：CSP 禁止外链资源，所有图标均以 currentColor 描边 -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect>
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"></rect>
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.6"></rect>
+    </symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"></ellipse>
+      <path d="M4.5 5.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"></path>
+      <path d="M4.5 11.5v6c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-6"></path>
+    </symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h16"></path>
+      <path d="M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7"></path>
+      <path d="M6.5 7l.8 12.1A2 2 0 0 0 9.3 21h5.4a2 2 0 0 0 2-1.9L17.5 7"></path>
+      <path d="M10 11v6M14 11v6"></path>
+    </symbol>
+    <symbol id="i-audit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+      <path d="M9 4h6v3H9z"></path>
+      <path d="M9 11h6M9 15h4"></path>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7 3v5.2c0 4.4-2.9 8.1-7 9.8-4.1-1.7-7-5.4-7-9.8V6l7-3z"></path>
+      <path d="M9 12l2 2 4-4"></path>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="8" r="3.2"></circle>
+      <path d="M3 20c0-3 2.7-5.2 6-5.2s6 2.2 6 5.2"></path>
+      <path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"></path>
+      <path d="M17.5 15c2.1.6 3.5 2.3 3.5 5"></path>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="6.5"></circle>
+      <path d="M16 16l4.5 4.5"></path>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4h6v6"></path>
+      <path d="M20 4l-9 9"></path>
+      <path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5"></path>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 11.5A8.5 8.5 0 1 1 18 5.6"></path>
+      <path d="M20.5 3.5v6h-6"></path>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+      <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12.5l4.5 4.5L19 7"></path>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4l9 16H3L12 4z"></path>
+      <path d="M12 10v4"></path>
+      <path d="M12 17.5h.01"></path>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"></circle>
+      <path d="M12 11v5"></path>
+      <path d="M12 8h.01"></path>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 6l-6 6 6 6"></path>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.5 6l6 6-6 6"></path>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9.5l6 6 6-6"></path>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="15.5" r="4"></circle>
+      <path d="M11 12.5L20 3.5"></path>
+      <path d="M16.5 6.5l2 2M14.5 8.5l2 2"></path>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+    </symbol>
+    <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4.5" width="18" height="6" rx="1.6"></rect>
+      <rect x="3" y="13.5" width="18" height="6" rx="1.6"></rect>
+      <path d="M7 7.5h.01M7 16.5h.01"></path>
+    </symbol>
+    <symbol id="i-commit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="3.5"></circle>
+      <path d="M3 12h5.5M15.5 12H21"></path>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h7l9 9-7 7-9-9V4z"></path>
+      <path d="M8.5 8.5h.01"></path>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"></path>
+    </symbol>
+    <symbol id="i-command" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6z"></path>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+      <path d="M8 20h8M12 16v4"></path>
+      <path d="M7 11.5l2.2-2.6 2.1 3 2.4-4 1.8 3.6"></path>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h4.2L19 9.2a2.2 2.2 0 0 0-3.1-3.1L5 16.9V20z"></path>
+      <path d="M13.8 7.2l3.1 3.1"></path>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v11"></path>
+      <path d="M7.5 10.5L12 15l4.5-4.5"></path>
+      <path d="M4.5 19h15"></path>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 5.2l12 6.8-12 6.8V5.2z"></path>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"></circle>
+      <path d="M12 7.5V12l3.2 2"></path>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4.5" width="18" height="15" rx="2"></rect>
+      <path d="M7 9.5l3 2.5-3 2.5M12.5 15h4"></path>
+    </symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="4.5" rx="1.5"></rect>
+      <path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5"></path>
+      <path d="M10 12.5h4"></path>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-11z"></path>
+    </symbol>
+  </svg>
+
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-card">
+      <div class="boot-logo-tile">
+        <img src="/admin/static/brand-logo.png" width="64" height="64" alt="vsadmin">
+      </div>
+      <h1 class="boot-title">vsadmin</h1>
+      <p class="boot-sub">VisualSVN 管理控制台</p>
+      <div class="boot-spinner" aria-hidden="true"></div>
+      <p class="boot-text" id="boot-text" role="status">正在连接管理服务…</p>
+      <div id="boot-actions" class="boot-actions" hidden>
+        <button type="button" class="btn btn-primary" data-act="boot-retry">重新加载</button>
+        <a class="btn btn-ghost-light" href="/repo">返回仓库列表</a>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="login-screen" class="login-screen" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="login-logo"><img src="/admin/static/brand-logo.png" width="56" height="56" alt="vsadmin"></div>
+      <h1 class="login-title">vsadmin</h1>
+      <p class="login-sub">VisualSVN 管理控制台 · 请登录</p>
+      <label class="login-field"><span>账户</span>
+        <input id="login-user" name="username" class="input" autocomplete="username" required autofocus>
+      </label>
+      <label class="login-field"><span>密码</span>
+        <input id="login-pass" name="password" class="input" type="password" autocomplete="current-password" required>
+      </label>
+      <p id="login-error" class="login-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary login-submit">登 录</button>
+      <p class="login-hint">没有账户？请联系超级管理员。SVN 客户端仍使用原账户密码。</p>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <button type="button" class="topbar-menu" data-act="nav-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+
+      <a class="topbar-brand" href="#/overview" aria-label="vsadmin管理控制台首页">
+        <span class="topbar-logo">
+          <img src="/admin/static/brand-logo.png" width="30" height="30" alt="vsadmin logo">
+        </span>
+        <span class="topbar-brand-text">vsadmin</span>
+      </a>
+
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <span class="topbar-crumb" id="page-title">概览</span>
+
+      <form id="search-form" class="global-search" role="search" autocomplete="off">
+        <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="global-search" class="global-search-input" type="search" name="q" placeholder="搜索仓库或路径…"
+          aria-label="全局搜索" aria-autocomplete="list" aria-expanded="false" aria-controls="search-panel"
+          spellcheck="false" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true">Enter</kbd>
+        <div id="search-panel" class="search-panel" role="listbox" aria-label="全局搜索结果" hidden></div>
+      </form>
+
+      <div class="topbar-spacer"></div>
+
+      <div class="topbar-tools">
+        <button type="button" class="topbar-icon notice-bell" id="notice-bell" data-act="notice-open" aria-label="通知" title="通知" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-audit"></use></svg>
+          <span class="notice-count" hidden>0</span>
+        </button>
+        <button type="button" class="topbar-icon" id="theme-btn" data-act="theme-toggle" aria-label="切换到深色模式" title="切换深色 / 浅色模式">
+          <svg class="ico ico-theme-light" aria-hidden="true"><use href="#i-moon"></use></svg>
+          <svg class="ico ico-theme-dark" aria-hidden="true"><use href="#i-sun"></use></svg>
+        </button>
+        <button type="button" class="topbar-cmd" data-act="cmd-open" aria-label="打开命令面板" title="命令面板（Ctrl+K）">
+          <svg class="ico" aria-hidden="true"><use href="#i-command"></use></svg>
+          <span class="topbar-cmd-text">命令</span>
+          <kbd class="topbar-cmd-kbd" aria-hidden="true">Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="topbar-user" id="user-menu">
+        <button type="button" class="user-menu-trigger" id="user-menu-btn"
+                aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu-pop" title="账户与个人中心">
+          <span class="role-badge" id="top-role">—</span>
+          <span class="avatar sm" id="top-avatar" aria-hidden="true">?</span>
+          <span class="topbar-username" id="top-user">—</span>
+          <span class="user-menu-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" hidden>
+          <a role="menuitem" href="#/me">个人中心</a>
+          <button type="button" role="menuitem" data-act="switch-user">切换账户</button>
+          <button type="button" role="menuitem" class="is-danger" data-act="logout">退出登录</button>
+        </div>
+      </div>
+
+    </header>
+
+    <div id="nav-scrim" class="nav-scrim" data-act="nav-toggle" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <nav class="nav" aria-label="主导航">
+        <span class="nav-group-label">总览</span>
+        <a class="nav-link" href="#/overview" data-nav="overview">
+          <svg class="ico" aria-hidden="true"><use href="#i-grid"></use></svg><span>概览</span>
+        </a>
+        <a class="nav-link" href="#/repos" data-nav="repos">
+          <svg class="ico" aria-hidden="true"><use href="#i-repo"></use></svg><span>仓库</span>
+        </a>
+        <a class="nav-link" href="#/recycle" data-nav="recycle" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-recycle"></use></svg><span>回收站</span>
+        </a>
+        <span class="nav-group-label">运维</span>
+        <a class="nav-link" href="#/commits" data-nav="commits">
+          <svg class="ico" aria-hidden="true"><use href="#i-commit"></use></svg><span>提交审计</span>
+        </a>
+        <a class="nav-link" href="#/audit" data-nav="audit" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-audit"></use></svg><span>审计日志</span>
+        </a>
+        <a class="nav-link" href="#/sla" data-nav="sla">
+          <svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg><span>权限审批时效</span>
+        </a>
+        <a class="nav-link" href="#/requests" data-nav="requests">
+          <svg class="ico" aria-hidden="true"><use href="#i-audit"></use></svg><span>权限申请</span>
+          <span class="nav-badge" id="nav-request-badge" hidden></span>
+        </a>
+        <a class="nav-link" href="#/starred" data-nav="starred">
+          <svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg><span>收藏与最近</span>
+        </a>
+        <a class="nav-link" href="#/notices" data-nav="notices">
+          <svg class="ico" aria-hidden="true"><use href="#i-audit"></use></svg><span>通知中心</span>
+          <span class="nav-badge" id="nav-notice-badge" hidden></span>
+        </a>
+        <a class="nav-link" href="#/me" data-nav="me">
+          <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg><span>个人中心</span>
+        </a>
+        <a class="nav-link" href="#/system" data-nav="system" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-monitor"></use></svg><span>系统健康</span>
+        </a>
+        <span class="nav-group-label" id="nav-group-admin">管理</span>
+        <a class="nav-link" href="#/grant" data-nav="grant" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg><span>批量授权</span>
+        </a>
+        <a class="nav-link" href="#/groups" data-nav="groups" data-superadmin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg><span>分组</span>
+        </a>
+        <a class="nav-link" href="#/admins" data-nav="admins" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg><span>管理员</span>
+        </a>
+        <a class="nav-link" href="#/access-review" data-nav="access-review" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-key"></use></svg><span>权限复核</span>
+        </a>
+        <a class="nav-link" href="#/access-audit" data-nav="access-audit" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-audit"></use></svg><span>访问审计</span>
+        </a>
+        <a class="nav-link" href="#/highrisk" data-nav="highrisk" data-superadmin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg><span>高危复核</span>
+        </a>
+        <a class="nav-link" href="#/backups" data-nav="backups" data-superadmin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-disk"></use></svg><span>备份策略</span>
+        </a>
+        <a class="nav-link" href="#/assets" data-nav="assets" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-chart"></use></svg><span>资产报表</span>
+        </a>
+        <a class="nav-link" href="#/lifecycle" data-nav="lifecycle" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg><span>账户看板</span>
+        </a>
+        <a class="nav-link" href="#/production-import" data-nav="production-import" data-superadmin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-download"></use></svg><span>生产导入</span>
+        </a>
+        <a class="nav-link" href="#/handovers" data-nav="handovers" data-superadmin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-edit"></use></svg><span>交接记录</span>
+        </a>
+        <a class="nav-link" href="#/users" data-nav="users" data-admin-only hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg><span>账户</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-user">
+          <span class="avatar" id="side-avatar" aria-hidden="true">?</span>
+          <span class="sidebar-user-text">
+            <span class="sidebar-username" id="side-user">—</span>
+            <span class="sidebar-role" id="side-role">—</span>
+          </span>
+        </div>
+        <div class="sidebar-meta">VisualSVN Server 4.1.3</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="view" class="view" tabindex="-1"></div>
+
+      <footer class="app-foot">
+        <span class="app-foot-copy">© 2026 vsadmin contributors · 由 VisualSVN Server 提供版本控制服务</span>
+        <span class="app-foot-links">
+          <a href="#/overview">概览</a>
+          <span aria-hidden="true">·</span>
+          <a href="#/system" data-admin-only hidden>系统</a>
+          <span aria-hidden="true">·</span>
+          <a href="#/audit" data-admin-only hidden>审计日志</a>
+          <span aria-hidden="true">·</span>
+          <a href="/repo">仓库列表</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="palette-root" class="palette-root" hidden></div>
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="drawer-root" class="drawer-root" hidden></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <datalist id="users-dl"></datalist>
+  <datalist id="accounts-groups-dl"></datalist>
+
+  <noscript>
+    <div class="noscript">此管理控制台需要启用 JavaScript 才能使用。</div>
+  </noscript>
+
+  <script>window.__VSVSN_API_ROOT__ = window.__VSVSN_API_ROOT__ || "/admin/api";window.__VSVSN_HASH_MODE__ = false;</script>
+  <script src="/admin/static/app.js" defer></script>
+  <script src="/admin/static/index-chip.js" defer></script>
+  <script src="/admin/static/account-menu.js" defer></script>
+</body>
+</html>

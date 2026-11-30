@@ -1,0 +1,21 @@
+name: Bug 报告
+description: 只报可复现的缺陷；本项目不提供技术支持
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        本项目为个人作品，不提供技术支持、不承诺响应时间。提问前请先读 README 与 docs/，
+        并附上版本、错误日志与最小复现步骤。环境配置、VisualSVN 安装类问题通常不会回复。
+  - type: input
+    id: version
+    attributes: { label: 版本, description: VERSION 文件或页面底部显示的版本 }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: 复现步骤 }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: 期望 / 实际, description: 附相关日志片段（去掉敏感信息） }
+    validations: { required: true }

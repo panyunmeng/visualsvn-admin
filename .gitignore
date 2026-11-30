@@ -1,0 +1,11 @@
+
+# LLM 判定/评审配置含 API Key：只允许存在本机数据目录，绝不进仓库
+llm-config.json
+quality-llm.json
+.agents/local/
+*.key
+.pytest_cache/
+**/quality-llm.json
+quality-*.json
+__pycache__/
+*.pyc
